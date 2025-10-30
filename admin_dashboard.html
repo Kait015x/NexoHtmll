@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - EduAdmin Portal</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Feduadminp2611back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-secondary-200 sticky top-0 z-40">
+        <div class="px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo and Title -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center justify-center w-10 h-10 bg-primary rounded-lg">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-semibold text-secondary-800">Nexo Assist</h1>
+                        <p class="text-sm text-secondary-600">Panel de Administración</p>
+                    </div>
+                </div>
+
+                <!-- User Profile and Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Notifications -->
+                    <button class="relative p-2 text-secondary-600 hover:text-secondary-800 hover:bg-secondary-100 rounded-lg transition-colors">
+                        <i class="fas fa-bell text-lg"></i>
+                        <span class="absolute -top-1 -right-1 w-5 h-5 bg-error text-white text-xs rounded-full flex items-center justify-center">3</span>
+                    </button>
+
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button id="userMenuButton" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-secondary-100 transition-colors">
+                            <img src="https://images.unsplash.com/photo-1689351355812-05c02e711724" 
+                                 alt="Foto de perfil del administrador" 
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                            <div class="text-left">
+                                <p class="text-sm font-medium text-secondary-800" id="userName">María González</p>
+                                <p class="text-xs text-secondary-600" id="userRole">Administrador</p>
+                            </div>
+                            <i class="fas fa-chevron-down text-xs text-secondary-400"></i>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-secondary-200 py-2 z-50">
+                            <a href="user_profile.html" class="flex items-center px-4 py-2 text-sm text-secondary-700 hover:bg-secondary-50">
+                                <i class="fas fa-user mr-3 text-secondary-400"></i>Mi Perfil
+                            </a>
+                            <a href="javascript:void(0)" class="flex items-center px-4 py-2 text-sm text-secondary-700 hover:bg-secondary-50">
+                                <i class="fas fa-cog mr-3 text-secondary-400"></i>Configuración
+                            </a>
+                            <hr class="my-2 border-secondary-200">
+                            <button id="logoutButton" class="w-full flex items-center px-4 py-2 text-sm text-error-600 hover:bg-error-50">
+                                <i class="fas fa-sign-out-alt mr-3"></i>Cerrar Sesión
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-sm border-r border-secondary-200 min-h-screen">
+            <nav class="p-6">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="admin_dashboard.html" class="flex items-center px-4 py-3 text-primary bg-primary-50 rounded-lg font-medium">
+                            <i class="fas fa-tachometer-alt mr-3"></i>Panel Principal
+                        </a>
+                    </li>
+                    <li>
+                        <a href="notice_management.html" class="flex items-center px-4 py-3 text-secondary-700 hover:bg-secondary-50 rounded-lg transition-colors">
+                            <i class="fas fa-bullhorn mr-3"></i>Gestión de Avisos
+                        </a>
+                    </li>
+                    <li>
+                        <a href="report_management.html" class="flex items-center px-4 py-3 text-secondary-700 hover:bg-secondary-50 rounded-lg transition-colors">
+                            <i class="fas fa-file-alt mr-3"></i>Gestión de Informes
+                        </a>
+                    </li>
+                    <li>
+                        <a href="user_management.html" class="flex items-center px-4 py-3 text-secondary-700 hover:bg-secondary-50 rounded-lg transition-colors">
+                            <i class="fas fa-users mr-3"></i>Gestión de Usuarios
+                        </a>
+                    </li>
+                    <li>
+                        <a href="user_profile.html" class="flex items-center px-4 py-3 text-secondary-700 hover:bg-secondary-50 rounded-lg transition-colors">
+                            <i class="fas fa-user-circle mr-3"></i>Mi Perfil
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Quick Actions -->
+                <div class="mt-8">
+                    <h3 class="text-xs font-medium text-secondary-500 uppercase tracking-wider mb-3">Acciones Rápidas</h3>
+                    <div class="space-y-2">
+                        <button id="createNoticeBtn" class="w-full btn-primary text-sm py-2 flex items-center justify-center space-x-2">
+                            <i class="fas fa-plus"></i>
+                            <span>Nuevo Aviso</span>
+                        </button>
+                        <button id="generateReportBtn" class="w-full btn-secondary text-sm py-2 flex items-center justify-center space-x-2">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Generar Reporte</span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <!-- Welcome Section -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-semibold text-secondary-800 mb-2">Bienvenido, <span id="welcomeName">María</span></h2>
+                        <p class="text-secondary-600">Aquí tienes un resumen de la actividad institucional</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm text-secondary-600">Última actualización</p>
+                        <p class="text-sm font-medium text-secondary-800" id="lastUpdate">30/10/2025 - 08:26</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metrics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Total Notices -->
+                <div class="card p-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-secondary-600">Avisos Publicados</p>
+                            <p class="text-3xl font-semibold text-secondary-800 mt-2">24</p>
+                            <p class="text-sm text-success-600 mt-1">
+                                <i class="fas fa-arrow-up mr-1"></i>+3 esta semana
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-bullhorn text-primary text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Reports -->
+                <div class="card p-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-secondary-600">Informes Activos</p>
+                            <p class="text-3xl font-semibold text-secondary-800 mt-2">18</p>
+                            <p class="text-sm text-warning-600 mt-1">
+                                <i class="fas fa-clock mr-1"></i>5 pendientes
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 bg-warning-50 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-file-alt text-warning text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Users -->
+                <div class="card p-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-secondary-600">Usuarios Totales</p>
+                            <p class="text-3xl font-semibold text-secondary-800 mt-2">156</p>
+                            <p class="text-sm text-secondary-600 mt-1">
+                                <i class="fas fa-users mr-1"></i>142 activos
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 bg-accent-50 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-users text-accent text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Status -->
+                <div class="card p-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-secondary-600">Estado del Sistema</p>
+                            <p class="text-lg font-semibold text-success-600 mt-2">Operativo</p>
+                            <p class="text-sm text-secondary-600 mt-1">
+                                <i class="fas fa-check-circle mr-1"></i>99.9% uptime
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 bg-success-50 rounded-lg flex items-center justify-center">
+                            <div class="w-4 h-4 bg-success rounded-full animate-pulse"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Tables Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Activity Chart -->
+                <div class="lg:col-span-2 card p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-secondary-800">Actividad Semanal</h3>
+                        <div class="flex items-center space-x-2">
+                            <button class="text-sm text-secondary-600 hover:text-secondary-800 px-3 py-1 rounded-md hover:bg-secondary-50">7 días</button>
+                            <button class="text-sm text-primary bg-primary-50 px-3 py-1 rounded-md">30 días</button>
+                        </div>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Status Distribution -->
+                <div class="card p-6">
+                    <h3 class="text-lg font-semibold text-secondary-800 mb-6">Estado de Tareas</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-4 h-4 bg-success rounded-full"></div>
+                                <span class="text-sm text-secondary-700">Completadas</span>
+                            </div>
+                            <span class="text-sm font-medium text-secondary-800">67%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-4 h-4 bg-warning rounded-full"></div>
+                                <span class="text-sm text-secondary-700">En Progreso</span>
+                            </div>
+                            <span class="text-sm font-medium text-secondary-800">23%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-4 h-4 bg-error rounded-full"></div>
+                                <span class="text-sm text-secondary-700">Pendientes</span>
+                            </div>
+                            <span class="text-sm font-medium text-secondary-800">10%</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <canvas id="statusChart" class="h-32"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Table -->
+            <div class="card">
+                <div class="p-6 border-b border-secondary-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-secondary-800">Actividad Reciente</h3>
+                        <div class="flex items-center space-x-3">
+                            <div class="relative">
+                                <input type="text" placeholder="Buscar actividad..." class="form-input pl-10 pr-4 py-2 text-sm w-64">
+                                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-secondary-400"></i>
+                            </div>
+                            <button class="btn-secondary text-sm py-2 px-3">
+                                <i class="fas fa-filter mr-2"></i>Filtrar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-secondary-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Usuario</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Acción</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Tipo</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Estado</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Fecha</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-secondary-200">
+                            <tr class="hover:bg-secondary-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://images.unsplash.com/photo-1577220225994-85313d6a09d9" 
+                                             alt="Foto de perfil de Ana Martínez" 
+                                             class="w-8 h-8 rounded-full object-cover mr-3"
+                                             onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                        <div>
+                                            <div class="text-sm font-medium text-secondary-800">Ana Martínez</div>
+                                            <div class="text-sm text-secondary-600">Profesora</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-800">Envió informe mensual</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800">
+                                        Informe
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="w-3 h-3 bg-success rounded-full mr-2"></div>
+                                        <span class="text-sm text-success-600 font-medium">Completado</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-600">30/10/2025 07:45</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <button class="text-primary hover:text-primary-700 mr-3">Ver</button>
+                                    <button class="text-secondary-600 hover:text-secondary-800">Editar</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-secondary-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://images.unsplash.com/photo-1591758522405-808b79508ebd" 
+                                             alt="Foto de perfil de Carlos López" 
+                                             class="w-8 h-8 rounded-full object-cover mr-3"
+                                             onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                        <div>
+                                            <div class="text-sm font-medium text-secondary-800">Carlos López</div>
+                                            <div class="text-sm text-secondary-600">Profesor</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-800">Publicó nuevo aviso</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-100 text-accent-800">
+                                        Aviso
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="w-3 h-3 bg-warning rounded-full mr-2"></div>
+                                        <span class="text-sm text-warning-600 font-medium">En Revisión</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-600">30/10/2025 06:30</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <button class="text-primary hover:text-primary-700 mr-3">Ver</button>
+                                    <button class="text-secondary-600 hover:text-secondary-800">Aprobar</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-secondary-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://images.unsplash.com/photo-1590431306635-e47bc1b17f25" 
+                                             alt="Foto de perfil de Laura Sánchez" 
+                                             class="w-8 h-8 rounded-full object-cover mr-3"
+                                             onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                        <div>
+                                            <div class="text-sm font-medium text-secondary-800">Laura Sánchez</div>
+                                            <div class="text-sm text-secondary-600">Administradora</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-800">Actualizó perfil de usuario</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-100 text-secondary-800">
+                                        Sistema
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="w-3 h-3 bg-error rounded-full mr-2"></div>
+                                        <span class="text-sm text-error-600 font-medium">Pendiente</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-600">29/10/2025 16:20</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <button class="text-primary hover:text-primary-700 mr-3">Ver</button>
+                                    <button class="text-secondary-600 hover:text-secondary-800">Procesar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="px-6 py-4 border-t border-secondary-200 flex items-center justify-between">
+                    <div class="text-sm text-secondary-600">
+                        Mostrando 1-3 de 47 resultados
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button class="px-3 py-1 text-sm text-secondary-600 hover:text-secondary-800 disabled:opacity-50" disabled>
+                            Anterior
+                        </button>
+                        <button class="px-3 py-1 text-sm bg-primary text-white rounded-md">1</button>
+                        <button class="px-3 py-1 text-sm text-secondary-600 hover:text-secondary-800">2</button>
+                        <button class="px-3 py-1 text-sm text-secondary-600 hover:text-secondary-800">3</button>
+                        <button class="px-3 py-1 text-sm text-secondary-600 hover:text-secondary-800">
+                            Siguiente
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Notice Modal -->
+    <div id="createNoticeModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-secondary-800">Crear Nuevo Aviso</h3>
+                <button id="closeNoticeModal" class="text-secondary-400 hover:text-secondary-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="createNoticeForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-secondary-700 mb-2">Título del Aviso</label>
+                    <input type="text" class="form-input" placeholder="Ingresa el título..." required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-secondary-700 mb-2">Descripción</label>
+                    <textarea class="form-input h-24" placeholder="Describe el aviso..." required></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-secondary-700 mb-2">Prioridad</label>
+                    <select class="form-input" required>
+                        <option value="">Seleccionar prioridad...</option>
+                        <option value="high">Alta</option>
+                        <option value="medium">Media</option>
+                        <option value="low">Baja</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-end space-x-3 pt-4">
+                    <button type="button" id="cancelNotice" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Crear Aviso</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden toast">
+        <div class="flex items-center">
+            <div id="toastIcon" class="mr-3"></div>
+            <div>
+                <p id="toastTitle" class="font-medium text-secondary-800"></p>
+                <p id="toastMessage" class="text-sm text-secondary-600"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize user data from localStorage
+        function initializeUserData() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                document.getElementById('userName').textContent = user.name;
+                document.getElementById('userRole').textContent = user.role === 'admin' ? 'Administrador' : 'Profesor';
+                document.getElementById('welcomeName').textContent = user.name.split(' ')[0];
+            } else {
+                // Redirect to login if no user session
+                window.location.href = 'login.html';
+            }
+        }
+
+        // User menu dropdown
+        const userMenuButton = document.getElementById('userMenuButton');
+        const userDropdown = document.getElementById('userDropdown');
+
+        userMenuButton.addEventListener('click', function(e) {
+            e.stopPropagation();
+            userDropdown.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', function() {
+            userDropdown.classList.add('hidden');
+        });
+
+        // Logout functionality
+        document.getElementById('logoutButton').addEventListener('click', function() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        });
+
+        // Modal functionality
+        const createNoticeBtn = document.getElementById('createNoticeBtn');
+        const createNoticeModal = document.getElementById('createNoticeModal');
+        const closeNoticeModal = document.getElementById('closeNoticeModal');
+        const cancelNotice = document.getElementById('cancelNotice');
+
+        createNoticeBtn.addEventListener('click', function() {
+            createNoticeModal.classList.remove('hidden');
+        });
+
+        closeNoticeModal.addEventListener('click', function() {
+            createNoticeModal.classList.add('hidden');
+        });
+
+        cancelNotice.addEventListener('click', function() {
+            createNoticeModal.classList.add('hidden');
+        });
+
+        // Form submission
+        document.getElementById('createNoticeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            createNoticeModal.classList.add('hidden');
+            showToast('Éxito', 'Aviso creado correctamente', 'success');
+        });
+
+        // Toast notification
+        function showToast(title, message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+
+            if (type === 'success') {
+                toastIcon.innerHTML = '<i class="fas fa-check-circle text-success"></i>';
+            } else if (type === 'error') {
+                toastIcon.innerHTML = '<i class="fas fa-exclamation-circle text-error"></i>';
+            }
+
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Initialize charts
+        function initializeCharts() {
+            // Activity Chart
+            const activityCtx = document.getElementById('activityChart').getContext('2d');
+            new Chart(activityCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+                    datasets: [{
+                        label: 'Avisos',
+                        data: [12, 19, 8, 15, 22, 8, 14],
+                        borderColor: '#2563EB',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        tension: 0.4
+                    }, {
+                        label: 'Informes',
+                        data: [8, 12, 15, 10, 18, 12, 16],
+                        borderColor: '#F59E0B',
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Status Chart
+            const statusCtx = document.getElementById('statusChart').getContext('2d');
+            new Chart(statusCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Completadas', 'En Progreso', 'Pendientes'],
+                    datasets: [{
+                        data: [67, 23, 10],
+                        backgroundColor: ['#10B981', '#F59E0B', '#EF4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Update timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            const formatted = now.toLocaleDateString('es-ES', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            }) + ' - ' + now.toLocaleTimeString('es-ES', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.getElementById('lastUpdate').textContent = formatted;
+        }
+
+        // Initialize everything when page loads
+        window.addEventListener('load', function() {
+            initializeUserData();
+            initializeCharts();
+            updateTimestamp();
+            
+            // Update timestamp every minute
+            setInterval(updateTimestamp, 60000);
+        });
+
+        // Generate Report button
+        document.getElementById('generateReportBtn').addEventListener('click', function() {
+            showToast('Información', 'Generando reporte del sistema...', 'success');
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

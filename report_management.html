@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Informes - EduAdmin Portal</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Feduadminp2611back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-secondary-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-secondary-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo and Navigation -->
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center">
+                        <div class="flex items-center justify-center w-8 h-8 bg-primary rounded-lg mr-3">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-semibold text-secondary-800">Nexo Assist</span>
+                    </div>
+                    
+                    <!-- Navigation Menu -->
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="admin_dashboard.html" class="text-secondary-600 hover:text-primary transition-colors">
+                            <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                        </a>
+                        <a href="notice_management.html" class="text-secondary-600 hover:text-primary transition-colors">
+                            <i class="fas fa-bullhorn mr-2"></i>Avisos
+                        </a>
+                        <a href="report_management.html" class="text-primary font-medium">
+                            <i class="fas fa-file-alt mr-2"></i>Informes
+                        </a>
+                        <a href="user_management.html" class="text-secondary-600 hover:text-primary transition-colors">
+                            <i class="fas fa-users mr-2"></i>Usuarios
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- User Menu -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button id="notificationBtn" class="p-2 text-secondary-400 hover:text-secondary-600 transition-colors relative">
+                            <i class="fas fa-bell text-lg"></i>
+                            <span class="absolute -top-1 -right-1 bg-error-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-secondary-50 transition-colors">
+                            <img src="https://images.unsplash.com/photo-1486007483341-86877662e5ac" 
+                                 alt="Foto de perfil del usuario" 
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                            <span class="text-sm font-medium text-secondary-700" id="userName">María González</span>
+                            <i class="fas fa-chevron-down text-xs text-secondary-400"></i>
+                        </button>
+                        
+                        <!-- User Dropdown -->
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-secondary-200 z-50">
+                            <div class="py-1">
+                                <a href="user_profile.html" class="flex items-center px-4 py-2 text-sm text-secondary-700 hover:bg-secondary-50">
+                                    <i class="fas fa-user mr-3"></i>Mi Perfil
+                                </a>
+                                <a href="javascript:void(0)" class="flex items-center px-4 py-2 text-sm text-secondary-700 hover:bg-secondary-50">
+                                    <i class="fas fa-cog mr-3"></i>Configuración
+                                </a>
+                                <div class="border-t border-secondary-200"></div>
+                                <a href="login.html" class="flex items-center px-4 py-2 text-sm text-error-600 hover:bg-error-50">
+                                    <i class="fas fa-sign-out-alt mr-3"></i>Cerrar Sesión
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-semibold text-secondary-800 mb-2">Gestión de Informes</h1>
+                    <p class="text-secondary-600">Crea, envía y rastrea informes institucionales con seguimiento de estado</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button id="bulkUpdateBtn" class="btn-secondary flex items-center space-x-2" disabled>
+                        <i class="fas fa-edit"></i>
+                        <span>Actualización Masiva</span>
+                    </button>
+                    <button id="exportBtn" class="btn-primary flex items-center space-x-2">
+                        <i class="fas fa-download"></i>
+                        <span>Exportar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Report Creation Form -->
+            <div class="lg:col-span-1">
+                <div class="card p-6 sticky top-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-semibold text-secondary-800">Crear Nuevo Informe</h2>
+                        <div class="w-8 h-8 bg-primary-50 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-plus text-primary"></i>
+                        </div>
+                    </div>
+
+                    <form id="reportForm" class="space-y-6">
+                        <!-- Category Selection -->
+                        <div>
+                            <label for="category" class="block text-sm font-medium text-secondary-700 mb-2">
+                                <i class="fas fa-folder mr-2 text-primary"></i>Categoría
+                            </label>
+                            <select id="category" name="category" class="form-input" required>
+                                <option value="">Seleccionar categoría...</option>
+                                <option value="academico">Académico</option>
+                                <option value="administrativo">Administrativo</option>
+                                <option value="financiero">Financiero</option>
+                                <option value="recursos_humanos">Recursos Humanos</option>
+                                <option value="infraestructura">Infraestructura</option>
+                                <option value="tecnologia">Tecnología</option>
+                            </select>
+                        </div>
+
+                        <!-- Title Input -->
+                        <div>
+                            <label for="title" class="block text-sm font-medium text-secondary-700 mb-2">
+                                <i class="fas fa-heading mr-2 text-primary"></i>Título del Informe
+                            </label>
+                            <input 
+                                type="text" 
+                                id="title" 
+                                name="title" 
+                                class="form-input" 
+                                placeholder="Ingresa el título del informe"
+                                required
+                            >
+                        </div>
+
+                        <!-- Description -->
+                        <div>
+                            <label for="description" class="block text-sm font-medium text-secondary-700 mb-2">
+                                <i class="fas fa-align-left mr-2 text-primary"></i>Descripción
+                            </label>
+                            <textarea 
+                                id="description" 
+                                name="description" 
+                                rows="4" 
+                                class="form-input resize-none" 
+                                placeholder="Describe el contenido y objetivos del informe"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <!-- File Attachment -->
+                        <div>
+                            <label for="attachment" class="block text-sm font-medium text-secondary-700 mb-2">
+                                <i class="fas fa-paperclip mr-2 text-primary"></i>Archivo Adjunto
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="file" 
+                                    id="attachment" 
+                                    name="attachment" 
+                                    class="hidden"
+                                    accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
+                                >
+                                <button 
+                                    type="button" 
+                                    id="attachmentBtn"
+                                    class="w-full form-input text-left text-secondary-500 hover:bg-secondary-50 transition-colors flex items-center justify-between"
+                                >
+                                    <span id="attachmentText">Seleccionar archivo...</span>
+                                    <i class="fas fa-upload text-secondary-400"></i>
+                                </button>
+                            </div>
+                            <p class="mt-1 text-xs text-secondary-500">
+                                Formatos soportados: PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX (máx. 10MB)
+                            </p>
+                        </div>
+
+                        <!-- Status Selection -->
+                        <div>
+                            <label for="status" class="block text-sm font-medium text-secondary-700 mb-2">
+                                <i class="fas fa-traffic-light mr-2 text-primary"></i>Estado Inicial
+                            </label>
+                            <select id="status" name="status" class="form-input" required>
+                                <option value="">Seleccionar estado...</option>
+                                <option value="not_started">
+                                    🔴 No Iniciado
+                                </option>
+                                <option value="in_progress">
+                                    🟡 En Progreso
+                                </option>
+                                <option value="completed">
+                                    🟢 Completado
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Priority -->
+                        <div>
+                            <label for="priority" class="block text-sm font-medium text-secondary-700 mb-2">
+                                <i class="fas fa-flag mr-2 text-primary"></i>Prioridad
+                            </label>
+                            <select id="priority" name="priority" class="form-input" required>
+                                <option value="">Seleccionar prioridad...</option>
+                                <option value="low">Baja</option>
+                                <option value="medium">Media</option>
+                                <option value="high">Alta</option>
+                                <option value="urgent">Urgente</option>
+                            </select>
+                        </div>
+
+                        <!-- Due Date -->
+                        <div>
+                            <label for="dueDate" class="block text-sm font-medium text-secondary-700 mb-2">
+                                <i class="fas fa-calendar mr-2 text-primary"></i>Fecha Límite
+                            </label>
+                            <input 
+                                type="date" 
+                                id="dueDate" 
+                                name="dueDate" 
+                                class="form-input"
+                                min="2025-10-30"
+                                required
+                            >
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button 
+                            type="submit" 
+                            class="w-full btn-primary py-3 text-base font-medium flex items-center justify-center space-x-2"
+                        >
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Crear Informe</span>
+                        </button>
+
+                        <!-- Form Errors -->
+                        <div id="formErrors" class="hidden p-4 bg-error-50 border border-error-200 rounded-md">
+                            <div class="flex items-center">
+                                <i class="fas fa-exclamation-triangle text-error-600 mr-2"></i>
+                                <span class="text-sm text-error-600" id="errorMessage">
+                                    Por favor, completa todos los campos requeridos.
+                                </span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Report History Panel -->
+            <div class="lg:col-span-2">
+                <div class="card">
+                    <!-- Panel Header -->
+                    <div class="p-6 border-b border-secondary-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-xl font-semibold text-secondary-800">Historial de Informes</h2>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-secondary-600">Total: <span id="totalReports" class="font-medium">12</span></span>
+                                <button id="refreshBtn" class="p-2 text-secondary-400 hover:text-secondary-600 transition-colors">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Filters -->
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div>
+                                <select id="filterStatus" class="form-input text-sm">
+                                    <option value="">Todos los estados</option>
+                                    <option value="not_started">No Iniciado</option>
+                                    <option value="in_progress">En Progreso</option>
+                                    <option value="completed">Completado</option>
+                                </select>
+                            </div>
+                            <div>
+                                <select id="filterCategory" class="form-input text-sm">
+                                    <option value="">Todas las categorías</option>
+                                    <option value="academico">Académico</option>
+                                    <option value="administrativo">Administrativo</option>
+                                    <option value="financiero">Financiero</option>
+                                    <option value="recursos_humanos">Recursos Humanos</option>
+                                    <option value="infraestructura">Infraestructura</option>
+                                    <option value="tecnologia">Tecnología</option>
+                                </select>
+                            </div>
+                            <div>
+                                <input 
+                                    type="date" 
+                                    id="filterDateFrom" 
+                                    class="form-input text-sm" 
+                                    placeholder="Desde"
+                                >
+                            </div>
+                            <div>
+                                <input 
+                                    type="text" 
+                                    id="searchReports" 
+                                    class="form-input text-sm" 
+                                    placeholder="Buscar informes..."
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reports Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-secondary-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">
+                                        <input type="checkbox" id="selectAll" class="rounded border-secondary-300">
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider cursor-pointer hover:text-secondary-700" data-sort="title">
+                                        Título <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider cursor-pointer hover:text-secondary-700" data-sort="category">
+                                        Categoría <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider cursor-pointer hover:text-secondary-700" data-sort="status">
+                                        Estado <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider cursor-pointer hover:text-secondary-700" data-sort="date">
+                                        Fecha <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">
+                                        Acciones
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportsTableBody" class="bg-white divide-y divide-secondary-200">
+                                <!-- Reports will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="emptyState" class="hidden p-12 text-center">
+                        <div class="w-16 h-16 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-file-alt text-2xl text-secondary-400"></i>
+                        </div>
+                        <h3 class="text-lg font-medium text-secondary-800 mb-2">No hay informes</h3>
+                        <p class="text-secondary-600 mb-4">No se encontraron informes que coincidan con los filtros aplicados.</p>
+                        <button class="btn-primary" onclick="clearFilters()">
+                            <i class="fas fa-filter mr-2"></i>Limpiar Filtros
+                        </button>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="px-6 py-4 border-t border-secondary-200 flex items-center justify-between">
+                        <div class="text-sm text-secondary-600">
+                            Mostrando <span id="showingFrom">1</span> a <span id="showingTo">10</span> de <span id="totalCount">12</span> informes
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button id="prevPage" class="px-3 py-1 text-sm border border-secondary-300 rounded-md hover:bg-secondary-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                                <i class="fas fa-chevron-left mr-1"></i>Anterior
+                            </button>
+                            <div id="pageNumbers" class="flex items-center space-x-1">
+                                <!-- Page numbers will be populated by JavaScript -->
+                            </div>
+                            <button id="nextPage" class="px-3 py-1 text-sm border border-secondary-300 rounded-md hover:bg-secondary-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                                Siguiente<i class="fas fa-chevron-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Report Modal -->
+    <div id="editModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg shadow-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-secondary-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-secondary-800">Editar Informe</h3>
+                    <button id="closeEditModal" class="text-secondary-400 hover:text-secondary-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <form id="editReportForm" class="space-y-4">
+                    <input type="hidden" id="editReportId">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-secondary-700 mb-2">Título</label>
+                            <input type="text" id="editTitle" class="form-input" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-secondary-700 mb-2">Categoría</label>
+                            <select id="editCategory" class="form-input" required>
+                                <option value="academico">Académico</option>
+                                <option value="administrativo">Administrativo</option>
+                                <option value="financiero">Financiero</option>
+                                <option value="recursos_humanos">Recursos Humanos</option>
+                                <option value="infraestructura">Infraestructura</option>
+                                <option value="tecnologia">Tecnología</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-secondary-700 mb-2">Descripción</label>
+                        <textarea id="editDescription" rows="3" class="form-input resize-none" required></textarea>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-secondary-700 mb-2">Estado</label>
+                            <select id="editStatus" class="form-input" required>
+                                <option value="not_started">🔴 No Iniciado</option>
+                                <option value="in_progress">🟡 En Progreso</option>
+                                <option value="completed">🟢 Completado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-secondary-700 mb-2">Prioridad</label>
+                            <select id="editPriority" class="form-input" required>
+                                <option value="low">Baja</option>
+                                <option value="medium">Media</option>
+                                <option value="high">Alta</option>
+                                <option value="urgent">Urgente</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-secondary-700 mb-2">Fecha Límite</label>
+                        <input type="date" id="editDueDate" class="form-input" required>
+                    </div>
+                </form>
+            </div>
+            <div class="p-6 border-t border-secondary-200 flex justify-end space-x-3">
+                <button id="cancelEdit" class="btn-secondary">Cancelar</button>
+                <button id="saveEdit" class="btn-primary">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="hidden toast bg-success-50 border-success-200">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle text-success-600 mr-2"></i>
+            <span class="text-sm text-success-600" id="successMessage">Operación completada exitosamente</span>
+        </div>
+    </div>
+
+    <script>
+        // Mock data for reports
+        let mockReports = [
+            {
+                id: 1,
+                title: "Informe Académico Trimestral",
+                category: "academico",
+                description: "Análisis del rendimiento académico del primer trimestre 2025",
+                status: "completed",
+                priority: "high",
+                dueDate: "2025-11-15",
+                createdDate: "2025-10-15",
+                author: "María González",
+                attachment: "informe_academico_q1.pdf"
+            },
+            {
+                id: 2,
+                title: "Evaluación de Infraestructura",
+                category: "infraestructura",
+                description: "Revisión del estado de las instalaciones educativas",
+                status: "in_progress",
+                priority: "medium",
+                dueDate: "2025-11-30",
+                createdDate: "2025-10-20",
+                author: "Carlos Rodríguez",
+                attachment: null
+            },
+            {
+                id: 3,
+                title: "Presupuesto Anual 2026",
+                category: "financiero",
+                description: "Planificación financiera para el próximo año académico",
+                status: "not_started",
+                priority: "urgent",
+                dueDate: "2025-12-01",
+                createdDate: "2025-10-25",
+                author: "Ana Martínez",
+                attachment: null
+            },
+            {
+                id: 4,
+                title: "Actualización Tecnológica",
+                category: "tecnologia",
+                description: "Propuesta de modernización del equipamiento informático",
+                status: "in_progress",
+                priority: "high",
+                dueDate: "2025-11-20",
+                createdDate: "2025-10-18",
+                author: "Luis García",
+                attachment: "propuesta_tech.docx"
+            },
+            {
+                id: 5,
+                title: "Evaluación de Personal Docente",
+                category: "recursos_humanos",
+                description: "Revisión anual del desempeño del personal académico",
+                status: "completed",
+                priority: "medium",
+                dueDate: "2025-10-31",
+                createdDate: "2025-10-10",
+                author: "Elena Ruiz",
+                attachment: "evaluacion_docentes.xlsx"
+            }
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let filteredReports = [...mockReports];
+        let selectedReports = new Set();
+
+        // DOM Elements
+        const reportForm = document.getElementById('reportForm');
+        const attachmentBtn = document.getElementById('attachmentBtn');
+        const attachmentInput = document.getElementById('attachment');
+        const attachmentText = document.getElementById('attachmentText');
+        const reportsTableBody = document.getElementById('reportsTableBody');
+        const userMenuBtn = document.getElementById('userMenuBtn');
+        const userDropdown = document.getElementById('userDropdown');
+        const editModal = document.getElementById('editModal');
+        const successToast = document.getElementById('successToast');
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            renderReports();
+            setupEventListeners();
+            updateStats();
+        });
+
+        // Load user data
+        function loadUserData() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (currentUser.name) {
+                document.getElementById('userName').textContent = currentUser.name;
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // User menu toggle
+            userMenuBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userDropdown.classList.toggle('hidden');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function() {
+                userDropdown.classList.add('hidden');
+            });
+
+            // File attachment
+            attachmentBtn.addEventListener('click', function() {
+                attachmentInput.click();
+            });
+
+            attachmentInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    const file = this.files[0];
+                    if (file.size > 10 * 1024 * 1024) { // 10MB limit
+                        showError('El archivo es demasiado grande. Máximo 10MB permitido.');
+                        this.value = '';
+                        attachmentText.textContent = 'Seleccionar archivo...';
+                        return;
+                    }
+                    attachmentText.textContent = file.name;
+                } else {
+                    attachmentText.textContent = 'Seleccionar archivo...';
+                }
+            });
+
+            // Form submission
+            reportForm.addEventListener('submit', handleFormSubmit);
+
+            // Filters
+            document.getElementById('filterStatus').addEventListener('change', applyFilters);
+            document.getElementById('filterCategory').addEventListener('change', applyFilters);
+            document.getElementById('filterDateFrom').addEventListener('change', applyFilters);
+            document.getElementById('searchReports').addEventListener('input', applyFilters);
+
+            // Select all checkbox
+            document.getElementById('selectAll').addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('tbody input[type="checkbox"]');
+                checkboxes.forEach(cb => {
+                    cb.checked = this.checked;
+                    if (this.checked) {
+                        selectedReports.add(parseInt(cb.dataset.reportId));
+                    } else {
+                        selectedReports.delete(parseInt(cb.dataset.reportId));
+                    }
+                });
+                updateBulkActions();
+            });
+
+            // Bulk update button
+            document.getElementById('bulkUpdateBtn').addEventListener('click', handleBulkUpdate);
+
+            // Export button
+            document.getElementById('exportBtn').addEventListener('click', handleExport);
+
+            // Modal events
+            document.getElementById('closeEditModal').addEventListener('click', closeEditModal);
+            document.getElementById('cancelEdit').addEventListener('click', closeEditModal);
+            document.getElementById('saveEdit').addEventListener('click', saveEditedReport);
+
+            // Refresh button
+            document.getElementById('refreshBtn').addEventListener('click', function() {
+                this.classList.add('animate-spin');
+                setTimeout(() => {
+                    this.classList.remove('animate-spin');
+                    renderReports();
+                    showSuccess('Datos actualizados correctamente');
+                }, 1000);
+            });
+        }
+
+        // Handle form submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(reportForm);
+            const reportData = {
+                id: Date.now(),
+                title: formData.get('title'),
+                category: formData.get('category'),
+                description: formData.get('description'),
+                status: formData.get('status'),
+                priority: formData.get('priority'),
+                dueDate: formData.get('dueDate'),
+                createdDate: new Date().toISOString().split('T')[0],
+                author: document.getElementById('userName').textContent,
+                attachment: attachmentInput.files[0] ? attachmentInput.files[0].name : null
+            };
+
+            // Validate form
+            if (!validateReportForm(reportData)) {
+                return;
+            }
+
+            // Add to mock data
+            mockReports.unshift(reportData);
+            filteredReports = [...mockReports];
+            
+            // Reset form
+            reportForm.reset();
+            attachmentText.textContent = 'Seleccionar archivo...';
+            
+            // Update display
+            renderReports();
+            updateStats();
+            showSuccess('Informe creado exitosamente');
+        }
+
+        // Validate report form
+        function validateReportForm(data) {
+            const errors = [];
+            
+            if (!data.title.trim()) errors.push('El título es requerido');
+            if (!data.category) errors.push('La categoría es requerida');
+            if (!data.description.trim()) errors.push('La descripción es requerida');
+            if (!data.status) errors.push('El estado es requerido');
+            if (!data.priority) errors.push('La prioridad es requerida');
+            if (!data.dueDate) errors.push('La fecha límite es requerida');
+            
+            if (errors.length > 0) {
+                showError(errors.join(', '));
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Render reports table
+        function renderReports() {
+            const tbody = document.getElementById('reportsTableBody');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (filteredReports.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            
+            emptyState.classList.add('hidden');
+            
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageReports = filteredReports.slice(startIndex, endIndex);
+            
+            tbody.innerHTML = pageReports.map(report => `
+                <tr class="hover:bg-secondary-50 transition-colors">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <input type="checkbox" class="rounded border-secondary-300" 
+                               data-report-id="${report.id}"
+                               ${selectedReports.has(report.id) ? 'checked' : ''}
+                               onchange="toggleReportSelection(${report.id}, this.checked)">
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="flex-shrink-0">
+                                ${getCategoryIcon(report.category)}
+                            </div>
+                            <div>
+                                <div class="text-sm font-medium text-secondary-900">${report.title}</div>
+                                <div class="text-sm text-secondary-500 mt-1">${report.description.substring(0, 60)}...</div>
+                                ${report.attachment ? `
+                                    <div class="flex items-center mt-1">
+                                        <i class="fas fa-paperclip text-xs text-secondary-400 mr-1"></i>
+                                        <span class="text-xs text-secondary-500">${report.attachment}</span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getCategoryBadgeClass(report.category)}">
+                            ${getCategoryName(report.category)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center space-x-2">
+                            ${getStatusBadge(report.status)}
+                            ${getPriorityIndicator(report.priority)}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-500">
+                        <div>
+                            <div class="font-medium">${formatDate(report.createdDate)}</div>
+                            <div class="text-xs">Vence: ${formatDate(report.dueDate)}</div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <div class="flex items-center space-x-2">
+                            <button onclick="viewReport(${report.id})" 
+                                    class="text-primary hover:text-primary-700 transition-colors"
+                                    title="Ver detalles">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            ${report.status !== 'completed' ? `
+                                <button onclick="editReport(${report.id})" 
+                                        class="text-accent hover:text-accent-600 transition-colors"
+                                        title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            ` : ''}
+                            <button onclick="deleteReport(${report.id})" 
+                                    class="text-error-500 hover:text-error-700 transition-colors"
+                                    title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            updatePagination();
+        }
+
+        // Get category icon
+        function getCategoryIcon(category) {
+            const icons = {
+                academico: 'fas fa-graduation-cap text-primary',
+                administrativo: 'fas fa-building text-secondary-500',
+                financiero: 'fas fa-chart-line text-success-500',
+                recursos_humanos: 'fas fa-users text-accent',
+                infraestructura: 'fas fa-hammer text-warning-500',
+                tecnologia: 'fas fa-laptop text-primary'
+            };
+            return `<i class="${icons[category] || 'fas fa-file text-secondary-400'}"></i>`;
+        }
+
+        // Get category badge class
+        function getCategoryBadgeClass(category) {
+            const classes = {
+                academico: 'bg-primary-100 text-primary-800',
+                administrativo: 'bg-secondary-100 text-secondary-800',
+                financiero: 'bg-success-100 text-success-800',
+                recursos_humanos: 'bg-accent-100 text-accent-800',
+                infraestructura: 'bg-warning-100 text-warning-800',
+                tecnologia: 'bg-primary-100 text-primary-800'
+            };
+            return classes[category] || 'bg-secondary-100 text-secondary-800';
+        }
+
+        // Get category name
+        function getCategoryName(category) {
+            const names = {
+                academico: 'Académico',
+                administrativo: 'Administrativo',
+                financiero: 'Financiero',
+                recursos_humanos: 'RR.HH.',
+                infraestructura: 'Infraestructura',
+                tecnologia: 'Tecnología'
+            };
+            return names[category] || category;
+        }
+
+        // Get status badge
+        function getStatusBadge(status) {
+            const badges = {
+                not_started: '<span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-error-100 text-error-800"><span class="w-2 h-2 bg-error-500 rounded-full mr-1"></span>No Iniciado</span>',
+                in_progress: '<span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-warning-100 text-warning-800"><span class="w-2 h-2 bg-warning-500 rounded-full mr-1"></span>En Progreso</span>',
+                completed: '<span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-success-100 text-success-800"><span class="w-2 h-2 bg-success-500 rounded-full mr-1"></span>Completado</span>'
+            };
+            return badges[status] || badges.not_started;
+        }
+
+        // Get priority indicator
+        function getPriorityIndicator(priority) {
+            const indicators = {
+                low: '<i class="fas fa-flag text-secondary-400" title="Prioridad Baja"></i>',
+                medium: '<i class="fas fa-flag text-warning-500" title="Prioridad Media"></i>',
+                high: '<i class="fas fa-flag text-error-500" title="Prioridad Alta"></i>',
+                urgent: '<i class="fas fa-exclamation-triangle text-error-600" title="Urgente"></i>'
+            };
+            return indicators[priority] || indicators.low;
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('es-ES', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        }
+
+        // Toggle report selection
+        function toggleReportSelection(reportId, isSelected) {
+            if (isSelected) {
+                selectedReports.add(reportId);
+            } else {
+                selectedReports.delete(reportId);
+            }
+            updateBulkActions();
+        }
+
+        // Update bulk actions
+        function updateBulkActions() {
+            const bulkBtn = document.getElementById('bulkUpdateBtn');
+            bulkBtn.disabled = selectedReports.size === 0;
+            bulkBtn.textContent = selectedReports.size > 0 ? 
+                `Actualizar (${selectedReports.size})` : 'Actualización Masiva';
+        }
+
+        // Apply filters
+        function applyFilters() {
+            const statusFilter = document.getElementById('filterStatus').value;
+            const categoryFilter = document.getElementById('filterCategory').value;
+            const dateFromFilter = document.getElementById('filterDateFrom').value;
+            const searchFilter = document.getElementById('searchReports').value.toLowerCase();
+
+            filteredReports = mockReports.filter(report => {
+                const matchesStatus = !statusFilter || report.status === statusFilter;
+                const matchesCategory = !categoryFilter || report.category === categoryFilter;
+                const matchesDate = !dateFromFilter || report.createdDate >= dateFromFilter;
+                const matchesSearch = !searchFilter || 
+                    report.title.toLowerCase().includes(searchFilter) ||
+                    report.description.toLowerCase().includes(searchFilter) ||
+                    report.author.toLowerCase().includes(searchFilter);
+
+                return matchesStatus && matchesCategory && matchesDate && matchesSearch;
+            });
+
+            currentPage = 1;
+            renderReports();
+            updateStats();
+        }
+
+        // Clear filters
+        function clearFilters() {
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterCategory').value = '';
+            document.getElementById('filterDateFrom').value = '';
+            document.getElementById('searchReports').value = '';
+            applyFilters();
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('totalReports').textContent = filteredReports.length;
+        }
+
+        // Update pagination
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredReports.length / itemsPerPage);
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = Math.min(startIndex + itemsPerPage, filteredReports.length);
+
+            document.getElementById('showingFrom').textContent = filteredReports.length > 0 ? startIndex + 1 : 0;
+            document.getElementById('showingTo').textContent = endIndex;
+            document.getElementById('totalCount').textContent = filteredReports.length;
+
+            // Update page buttons
+            document.getElementById('prevPage').disabled = currentPage === 1;
+            document.getElementById('nextPage').disabled = currentPage === totalPages || totalPages === 0;
+        }
+
+        // View report details
+        function viewReport(reportId) {
+            const report = mockReports.find(r => r.id === reportId);
+            if (report) {
+                alert(`Detalles del Informe:\n\nTítulo: ${report.title}\nCategoría: ${getCategoryName(report.category)}\nDescripción: ${report.description}\nEstado: ${getStatusText(report.status)}\nAutor: ${report.author}\nFecha: ${formatDate(report.createdDate)}`);
+            }
+        }
+
+        // Edit report
+        function editReport(reportId) {
+            const report = mockReports.find(r => r.id === reportId);
+            if (report) {
+                document.getElementById('editReportId').value = report.id;
+                document.getElementById('editTitle').value = report.title;
+                document.getElementById('editCategory').value = report.category;
+                document.getElementById('editDescription').value = report.description;
+                document.getElementById('editStatus').value = report.status;
+                document.getElementById('editPriority').value = report.priority;
+                document.getElementById('editDueDate').value = report.dueDate;
+                
+                editModal.classList.remove('hidden');
+            }
+        }
+
+        // Close edit modal
+        function closeEditModal() {
+            editModal.classList.add('hidden');
+        }
+
+        // Save edited report
+        function saveEditedReport() {
+            const reportId = parseInt(document.getElementById('editReportId').value);
+            const reportIndex = mockReports.findIndex(r => r.id === reportId);
+            
+            if (reportIndex !== -1) {
+                mockReports[reportIndex] = {
+                    ...mockReports[reportIndex],
+                    title: document.getElementById('editTitle').value,
+                    category: document.getElementById('editCategory').value,
+                    description: document.getElementById('editDescription').value,
+                    status: document.getElementById('editStatus').value,
+                    priority: document.getElementById('editPriority').value,
+                    dueDate: document.getElementById('editDueDate').value
+                };
+                
+                filteredReports = [...mockReports];
+                renderReports();
+                closeEditModal();
+                showSuccess('Informe actualizado exitosamente');
+            }
+        }
+
+        // Delete report
+        function deleteReport(reportId) {
+            if (confirm('¿Estás seguro de que deseas eliminar este informe?')) {
+                mockReports = mockReports.filter(r => r.id !== reportId);
+                filteredReports = [...mockReports];
+                selectedReports.delete(reportId);
+                renderReports();
+                updateStats();
+                updateBulkActions();
+                showSuccess('Informe eliminado exitosamente');
+            }
+        }
+
+        // Handle bulk update
+        function handleBulkUpdate() {
+            if (selectedReports.size === 0) return;
+            
+            const newStatus = prompt('Selecciona el nuevo estado:\n1. No Iniciado\n2. En Progreso\n3. Completado\n\nIngresa el número:');
+            const statusMap = {
+                '1': 'not_started',
+                '2': 'in_progress',
+                '3': 'completed'
+            };
+            
+            if (statusMap[newStatus]) {
+                selectedReports.forEach(reportId => {
+                    const reportIndex = mockReports.findIndex(r => r.id === reportId);
+                    if (reportIndex !== -1) {
+                        mockReports[reportIndex].status = statusMap[newStatus];
+                    }
+                });
+                
+                filteredReports = [...mockReports];
+                selectedReports.clear();
+                renderReports();
+                updateBulkActions();
+                showSuccess(`${selectedReports.size} informes actualizados exitosamente`);
+            }
+        }
+
+        // Handle export
+        function handleExport() {
+            const csvContent = "data:text/csv;charset=utf-8," + 
+                "Título,Categoría,Estado,Prioridad,Fecha Creación,Fecha Límite,Autor\n" +
+                filteredReports.map(report => 
+                    `"${report.title}","${getCategoryName(report.category)}","${getStatusText(report.status)}","${report.priority}","${report.createdDate}","${report.dueDate}","${report.author}"`
+                ).join("\n");
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "informes_export.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showSuccess('Exportación completada exitosamente');
+        }
+
+        // Get status text
+        function getStatusText(status) {
+            const texts = {
+                not_started: 'No Iniciado',
+                in_progress: 'En Progreso',
+                completed: 'Completado'
+            };
+            return texts[status] || status;
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            document.getElementById('successMessage').textContent = message;
+            successToast.classList.remove('hidden');
+            setTimeout(() => {
+                successToast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Show error message
+        function showError(message) {
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('formErrors').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('formErrors').classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

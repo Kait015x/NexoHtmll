@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Avisos - EduAdmin Portal</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Feduadminp2611back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-secondary-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo and Navigation -->
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center">
+                        <div class="flex items-center justify-center w-8 h-8 bg-primary rounded-lg mr-3">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-semibold text-secondary-800">Nexo Assist</span>
+                    </div>
+                    
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="admin_dashboard.html" class="text-secondary-600 hover:text-primary transition-colors">
+                            <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                        </a>
+                        <a href="notice_management.html" class="text-primary font-medium">
+                            <i class="fas fa-bullhorn mr-2"></i>Avisos
+                        </a>
+                        <a href="report_management.html" class="text-secondary-600 hover:text-primary transition-colors">
+                            <i class="fas fa-file-alt mr-2"></i>Informes
+                        </a>
+                        <a href="user_management.html" class="text-secondary-600 hover:text-primary transition-colors">
+                            <i class="fas fa-users mr-2"></i>Usuarios
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- User Menu -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button id="notificationBtn" class="p-2 text-secondary-400 hover:text-secondary-600 transition-colors relative">
+                            <i class="fas fa-bell text-lg"></i>
+                            <span class="absolute -top-1 -right-1 bg-error-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-secondary-50 transition-colors">
+                            <img src="https://images.unsplash.com/photo-1689351355812-05c02e711724" 
+                                 alt="Foto de perfil del administrador" 
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                            <div class="hidden md:block text-left">
+                                <p class="text-sm font-medium text-secondary-800" id="userName">María González</p>
+                                <p class="text-xs text-secondary-500">Administrador</p>
+                            </div>
+                            <i class="fas fa-chevron-down text-xs text-secondary-400"></i>
+                        </button>
+                        
+                        <!-- User Dropdown -->
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-secondary-200 z-50">
+                            <div class="py-1">
+                                <a href="user_profile.html" class="flex items-center px-4 py-2 text-sm text-secondary-700 hover:bg-secondary-50">
+                                    <i class="fas fa-user mr-3"></i>Mi Perfil
+                                </a>
+                                <a href="javascript:void(0)" class="flex items-center px-4 py-2 text-sm text-secondary-700 hover:bg-secondary-50">
+                                    <i class="fas fa-cog mr-3"></i>Configuración
+                                </a>
+                                <hr class="my-1 border-secondary-200">
+                                <a href="login.html" class="flex items-center px-4 py-2 text-sm text-error-600 hover:bg-error-50">
+                                    <i class="fas fa-sign-out-alt mr-3"></i>Cerrar Sesión
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-semibold text-secondary-800 mb-2">Gestión de Avisos</h1>
+                    <p class="text-secondary-600">Crea, publica y gestiona los avisos institucionales</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button id="bulkActionsBtn" class="btn-secondary flex items-center space-x-2 disabled:opacity-50" disabled>
+                        <i class="fas fa-tasks"></i>
+                        <span>Acciones Masivas</span>
+                        <span id="selectedCount" class="bg-secondary-200 text-secondary-700 px-2 py-1 rounded-full text-xs">0</span>
+                    </button>
+                    <button id="newNoticeBtn" class="btn-primary flex items-center space-x-2">
+                        <i class="fas fa-plus"></i>
+                        <span>Nuevo Aviso</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Notice Editor Panel -->
+            <div class="lg:col-span-2">
+                <div class="card p-6" id="editorPanel">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-semibold text-secondary-800">
+                            <i class="fas fa-edit mr-2 text-primary"></i>
+                            <span id="editorTitle">Crear Nuevo Aviso</span>
+                        </h2>
+                        <div class="flex items-center space-x-2">
+                            <button id="previewBtn" class="btn-secondary text-sm">
+                                <i class="fas fa-eye mr-1"></i>Vista Previa
+                            </button>
+                            <button id="saveBtn" class="btn-primary text-sm">
+                                <i class="fas fa-save mr-1"></i>Guardar
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="noticeForm" class="space-y-6">
+                        <!-- Notice Metadata -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="noticeTitle" class="block text-sm font-medium text-secondary-700 mb-2">
+                                    <i class="fas fa-heading mr-1 text-primary"></i>Título del Aviso
+                                </label>
+                                <input type="text" id="noticeTitle" name="title" class="form-input" 
+                                       placeholder="Introduce el título del aviso..." required>
+                                <div class="mt-1 text-xs text-secondary-500">
+                                    <span id="titleCount">0</span>/100 caracteres
+                                </div>
+                            </div>
+                            <div>
+                                <label for="noticeCategory" class="block text-sm font-medium text-secondary-700 mb-2">
+                                    <i class="fas fa-tag mr-1 text-primary"></i>Categoría
+                                </label>
+                                <select id="noticeCategory" name="category" class="form-input" required>
+                                    <option value="">Seleccionar categoría...</option>
+                                    <option value="general">General</option>
+                                    <option value="academic">Académico</option>
+                                    <option value="administrative">Administrativo</option>
+                                    <option value="events">Eventos</option>
+                                    <option value="urgent">Urgente</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label for="noticePriority" class="block text-sm font-medium text-secondary-700 mb-2">
+                                    <i class="fas fa-exclamation-circle mr-1 text-primary"></i>Prioridad
+                                </label>
+                                <select id="noticePriority" name="priority" class="form-input" required>
+                                    <option value="low">Baja</option>
+                                    <option value="medium" selected>Media</option>
+                                    <option value="high">Alta</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="noticeAudience" class="block text-sm font-medium text-secondary-700 mb-2">
+                                    <i class="fas fa-users mr-1 text-primary"></i>Audiencia
+                                </label>
+                                <select id="noticeAudience" name="audience" class="form-input" required>
+                                    <option value="all">Todos</option>
+                                    <option value="admin">Administradores</option>
+                                    <option value="teachers">Profesores</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="publishDate" class="block text-sm font-medium text-secondary-700 mb-2">
+                                    <i class="fas fa-calendar mr-1 text-primary"></i>Fecha de Publicación
+                                </label>
+                                <input type="datetime-local" id="publishDate" name="publishDate" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <!-- Rich Text Editor -->
+                        <div>
+                            <label class="block text-sm font-medium text-secondary-700 mb-2">
+                                <i class="fas fa-align-left mr-1 text-primary"></i>Contenido del Aviso
+                            </label>
+                            <div id="editor" class="bg-white border border-secondary-200 rounded-md" style="height: 300px;"></div>
+                            <div class="mt-1 text-xs text-secondary-500">
+                                Utiliza las herramientas de formato para crear contenido atractivo
+                            </div>
+                        </div>
+
+                        <!-- Attachments -->
+                        <div>
+                            <label class="block text-sm font-medium text-secondary-700 mb-2">
+                                <i class="fas fa-paperclip mr-1 text-primary"></i>Archivos Adjuntos
+                            </label>
+                            <div class="border-2 border-dashed border-secondary-300 rounded-lg p-6 text-center hover:border-primary-300 transition-colors">
+                                <input type="file" id="attachments" name="attachments" multiple 
+                                       accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="hidden">
+                                <label for="attachments" class="cursor-pointer">
+                                    <i class="fas fa-cloud-upload-alt text-3xl text-secondary-400 mb-2"></i>
+                                    <p class="text-secondary-600">Haz clic para subir archivos o arrastra aquí</p>
+                                    <p class="text-xs text-secondary-500 mt-1">PDF, DOC, DOCX, JPG, PNG (máx. 10MB)</p>
+                                </label>
+                            </div>
+                            <div id="attachmentsList" class="mt-3 space-y-2"></div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex items-center justify-between pt-6 border-t border-secondary-200">
+                            <div class="flex items-center space-x-4">
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="sendNotification" name="sendNotification" 
+                                           class="h-4 w-4 text-primary focus:ring-primary-500 border-secondary-300 rounded" checked>
+                                    <span class="ml-2 text-sm text-secondary-700">Enviar notificación por email</span>
+                                </label>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <button type="button" id="cancelBtn" class="btn-secondary">
+                                    <i class="fas fa-times mr-1"></i>Cancelar
+                                </button>
+                                <button type="button" id="draftBtn" class="btn-secondary">
+                                    <i class="fas fa-file-alt mr-1"></i>Guardar Borrador
+                                </button>
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-paper-plane mr-1"></i>Publicar Aviso
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Published Notices Panel -->
+            <div class="lg:col-span-1">
+                <div class="card p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-semibold text-secondary-800">
+                            <i class="fas fa-list mr-2 text-primary"></i>Avisos Publicados
+                        </h2>
+                        <div class="flex items-center space-x-2">
+                            <button id="filterBtn" class="p-2 text-secondary-400 hover:text-secondary-600 transition-colors">
+                                <i class="fas fa-filter"></i>
+                            </button>
+                            <button id="refreshBtn" class="p-2 text-secondary-400 hover:text-secondary-600 transition-colors">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Controls -->
+                    <div id="filterControls" class="hidden mb-4 p-4 bg-secondary-50 rounded-lg">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-medium text-secondary-700 mb-1">Categoría</label>
+                                <select id="filterCategory" class="form-input text-sm">
+                                    <option value="">Todas las categorías</option>
+                                    <option value="general">General</option>
+                                    <option value="academic">Académico</option>
+                                    <option value="administrative">Administrativo</option>
+                                    <option value="events">Eventos</option>
+                                    <option value="urgent">Urgente</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-secondary-700 mb-1">Estado</label>
+                                <select id="filterStatus" class="form-input text-sm">
+                                    <option value="">Todos los estados</option>
+                                    <option value="published">Publicado</option>
+                                    <option value="draft">Borrador</option>
+                                    <option value="archived">Archivado</option>
+                                </select>
+                            </div>
+                            <button id="applyFilters" class="btn-primary text-sm w-full">
+                                <i class="fas fa-search mr-1"></i>Aplicar Filtros
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search -->
+                    <div class="mb-4">
+                        <div class="relative">
+                            <input type="text" id="searchNotices" placeholder="Buscar avisos..." 
+                                   class="form-input pl-10 text-sm">
+                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-secondary-400"></i>
+                        </div>
+                    </div>
+
+                    <!-- Notices List -->
+                    <div id="noticesList" class="space-y-4 max-h-96 overflow-y-auto">
+                        <!-- Notice Item 1 -->
+                        <div class="notice-item border border-secondary-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-id="1">
+                            <div class="flex items-start justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <input type="checkbox" class="notice-checkbox h-4 w-4 text-primary focus:ring-primary-500 border-secondary-300 rounded">
+                                    <div class="w-3 h-3 bg-success-500 rounded-full" title="Publicado"></div>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <button class="edit-notice p-1 text-secondary-400 hover:text-primary transition-colors" data-id="1">
+                                        <i class="fas fa-edit text-xs"></i>
+                                    </button>
+                                    <button class="archive-notice p-1 text-secondary-400 hover:text-warning-600 transition-colors" data-id="1">
+                                        <i class="fas fa-archive text-xs"></i>
+                                    </button>
+                                    <button class="delete-notice p-1 text-secondary-400 hover:text-error-600 transition-colors" data-id="1">
+                                        <i class="fas fa-trash text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-medium text-secondary-800 text-sm mb-1">Reunión de Claustro - Noviembre 2025</h3>
+                            <div class="flex items-center space-x-3 text-xs text-secondary-500 mb-2">
+                                <span class="bg-primary-100 text-primary-700 px-2 py-1 rounded">Académico</span>
+                                <span class="bg-warning-100 text-warning-700 px-2 py-1 rounded">Alta</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-secondary-500">
+                                <span>30/10/2025 - 14:30</span>
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-eye"></i>
+                                    <span>127 vistas</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notice Item 2 -->
+                        <div class="notice-item border border-secondary-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-id="2">
+                            <div class="flex items-start justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <input type="checkbox" class="notice-checkbox h-4 w-4 text-primary focus:ring-primary-500 border-secondary-300 rounded">
+                                    <div class="w-3 h-3 bg-warning-500 rounded-full" title="Borrador"></div>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <button class="edit-notice p-1 text-secondary-400 hover:text-primary transition-colors" data-id="2">
+                                        <i class="fas fa-edit text-xs"></i>
+                                    </button>
+                                    <button class="archive-notice p-1 text-secondary-400 hover:text-warning-600 transition-colors" data-id="2">
+                                        <i class="fas fa-archive text-xs"></i>
+                                    </button>
+                                    <button class="delete-notice p-1 text-secondary-400 hover:text-error-600 transition-colors" data-id="2">
+                                        <i class="fas fa-trash text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-medium text-secondary-800 text-sm mb-1">Actualización del Sistema de Calificaciones</h3>
+                            <div class="flex items-center space-x-3 text-xs text-secondary-500 mb-2">
+                                <span class="bg-accent-100 text-accent-700 px-2 py-1 rounded">Administrativo</span>
+                                <span class="bg-secondary-100 text-secondary-700 px-2 py-1 rounded">Media</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-secondary-500">
+                                <span>Borrador</span>
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-edit"></i>
+                                    <span>En edición</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notice Item 3 -->
+                        <div class="notice-item border border-secondary-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-id="3">
+                            <div class="flex items-start justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <input type="checkbox" class="notice-checkbox h-4 w-4 text-primary focus:ring-primary-500 border-secondary-300 rounded">
+                                    <div class="w-3 h-3 bg-success-500 rounded-full" title="Publicado"></div>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <button class="edit-notice p-1 text-secondary-400 hover:text-primary transition-colors" data-id="3">
+                                        <i class="fas fa-edit text-xs"></i>
+                                    </button>
+                                    <button class="archive-notice p-1 text-secondary-400 hover:text-warning-600 transition-colors" data-id="3">
+                                        <i class="fas fa-archive text-xs"></i>
+                                    </button>
+                                    <button class="delete-notice p-1 text-secondary-400 hover:text-error-600 transition-colors" data-id="3">
+                                        <i class="fas fa-trash text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-medium text-secondary-800 text-sm mb-1">Jornada de Puertas Abiertas 2025</h3>
+                            <div class="flex items-center space-x-3 text-xs text-secondary-500 mb-2">
+                                <span class="bg-success-100 text-success-700 px-2 py-1 rounded">Eventos</span>
+                                <span class="bg-error-100 text-error-700 px-2 py-1 rounded">Alta</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-secondary-500">
+                                <span>29/10/2025 - 09:00</span>
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-eye"></i>
+                                    <span>89 vistas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Load More -->
+                    <div class="mt-4 text-center">
+                        <button id="loadMoreBtn" class="btn-secondary text-sm">
+                            <i class="fas fa-chevron-down mr-1"></i>Cargar Más
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg shadow-lg max-w-4xl w-full max-h-full overflow-y-auto">
+            <div class="flex items-center justify-between p-6 border-b border-secondary-200">
+                <h3 class="text-lg font-semibold text-secondary-800">
+                    <i class="fas fa-eye mr-2 text-primary"></i>Vista Previa del Aviso
+                </h3>
+                <div class="flex items-center space-x-2">
+                    <button id="previewDesktop" class="btn-secondary text-sm">
+                        <i class="fas fa-desktop mr-1"></i>Escritorio
+                    </button>
+                    <button id="previewMobile" class="btn-secondary text-sm">
+                        <i class="fas fa-mobile-alt mr-1"></i>Móvil
+                    </button>
+                    <button id="closePreview" class="p-2 text-secondary-400 hover:text-secondary-600 transition-colors">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="previewContent" class="p-6">
+                <!-- Preview content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Actions Modal -->
+    <div id="bulkModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg shadow-lg max-w-md w-full">
+            <div class="flex items-center justify-between p-6 border-b border-secondary-200">
+                <h3 class="text-lg font-semibold text-secondary-800">
+                    <i class="fas fa-tasks mr-2 text-primary"></i>Acciones Masivas
+                </h3>
+                <button id="closeBulkModal" class="p-2 text-secondary-400 hover:text-secondary-600 transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <p class="text-secondary-600 mb-4">
+                    <span id="bulkSelectedCount">0</span> avisos seleccionados
+                </p>
+                <div class="space-y-3">
+                    <button id="bulkArchive" class="w-full btn-secondary justify-center">
+                        <i class="fas fa-archive mr-2"></i>Archivar Seleccionados
+                    </button>
+                    <button id="bulkDelete" class="w-full bg-error-500 text-white px-4 py-2 rounded-md font-medium hover:bg-error-600 transition-colors flex items-center justify-center">
+                        <i class="fas fa-trash mr-2"></i>Eliminar Seleccionados
+                    </button>
+                    <button id="bulkChangeCategory" class="w-full btn-secondary justify-center">
+                        <i class="fas fa-tag mr-2"></i>Cambiar Categoría
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+    <script>
+        // Initialize Quill editor
+        const quill = new Quill('#editor', {
+            theme: 'snow',
+            modules: {
+                toolbar: [
+                    [{ 'header': [1, 2, 3, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    [{ 'color': [] }, { 'background': [] }],
+                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                    [{ 'align': [] }],
+                    ['link', 'image'],
+                    ['clean']
+                ]
+            },
+            placeholder: 'Escribe el contenido del aviso aquí...'
+        });
+
+        // Mock notices data
+        let notices = [
+            {
+                id: 1,
+                title: 'Reunión de Claustro - Noviembre 2025',
+                category: 'academic',
+                priority: 'high',
+                audience: 'all',
+                status: 'published',
+                publishDate: '2025-10-30T14:30:00',
+                views: 127,
+                content: 'Se convoca a todos los miembros del claustro...'
+            },
+            {
+                id: 2,
+                title: 'Actualización del Sistema de Calificaciones',
+                category: 'administrative',
+                priority: 'medium',
+                audience: 'teachers',
+                status: 'draft',
+                publishDate: null,
+                views: 0,
+                content: 'El sistema de calificaciones será actualizado...'
+            },
+            {
+                id: 3,
+                title: 'Jornada de Puertas Abiertas 2025',
+                category: 'events',
+                priority: 'high',
+                audience: 'all',
+                status: 'published',
+                publishDate: '2025-10-29T09:00:00',
+                views: 89,
+                content: 'Invitamos a toda la comunidad educativa...'
+            }
+        ];
+
+        // DOM Elements
+        const userMenuBtn = document.getElementById('userMenuBtn');
+        const userDropdown = document.getElementById('userDropdown');
+        const notificationBtn = document.getElementById('notificationBtn');
+        const newNoticeBtn = document.getElementById('newNoticeBtn');
+        const noticeForm = document.getElementById('noticeForm');
+        const titleInput = document.getElementById('noticeTitle');
+        const titleCount = document.getElementById('titleCount');
+        const publishDateInput = document.getElementById('publishDate');
+        const attachmentsInput = document.getElementById('attachments');
+        const attachmentsList = document.getElementById('attachmentsList');
+        const previewBtn = document.getElementById('previewBtn');
+        const previewModal = document.getElementById('previewModal');
+        const closePreview = document.getElementById('closePreview');
+        const filterBtn = document.getElementById('filterBtn');
+        const filterControls = document.getElementById('filterControls');
+        const searchNotices = document.getElementById('searchNotices');
+        const noticesList = document.getElementById('noticesList');
+        const bulkActionsBtn = document.getElementById('bulkActionsBtn');
+        const selectedCount = document.getElementById('selectedCount');
+        const bulkModal = document.getElementById('bulkModal');
+        const closeBulkModal = document.getElementById('closeBulkModal');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date/time for publish date
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            publishDateInput.value = now.toISOString().slice(0, 16);
+
+            // Load user data
+            loadUserData();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Update notices display
+            updateNoticesDisplay();
+        });
+
+        function loadUserData() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                document.getElementById('userName').textContent = user.name || 'Usuario';
+            }
+        }
+
+        function setupEventListeners() {
+            // User menu toggle
+            userMenuBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userDropdown.classList.toggle('hidden');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function() {
+                userDropdown.classList.add('hidden');
+            });
+
+            // Title character count
+            titleInput.addEventListener('input', function() {
+                const count = this.value.length;
+                titleCount.textContent = count;
+                titleCount.className = count > 100 ? 'text-error-600' : 'text-secondary-500';
+            });
+
+            // File attachments
+            attachmentsInput.addEventListener('change', handleFileAttachments);
+
+            // Preview modal
+            previewBtn.addEventListener('click', showPreview);
+            closePreview.addEventListener('click', () => previewModal.classList.add('hidden'));
+
+            // Filter toggle
+            filterBtn.addEventListener('click', () => {
+                filterControls.classList.toggle('hidden');
+            });
+
+            // Search functionality
+            searchNotices.addEventListener('input', filterNotices);
+
+            // Form submission
+            noticeForm.addEventListener('submit', handleFormSubmission);
+
+            // Bulk actions
+            bulkActionsBtn.addEventListener('click', () => bulkModal.classList.remove('hidden'));
+            closeBulkModal.addEventListener('click', () => bulkModal.classList.add('hidden'));
+
+            // Notice checkboxes
+            document.addEventListener('change', function(e) {
+                if (e.target.classList.contains('notice-checkbox')) {
+                    updateBulkActions();
+                }
+            });
+
+            // Notice actions
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.edit-notice')) {
+                    const noticeId = e.target.closest('.edit-notice').dataset.id;
+                    editNotice(noticeId);
+                } else if (e.target.closest('.archive-notice')) {
+                    const noticeId = e.target.closest('.archive-notice').dataset.id;
+                    archiveNotice(noticeId);
+                } else if (e.target.closest('.delete-notice')) {
+                    const noticeId = e.target.closest('.delete-notice').dataset.id;
+                    deleteNotice(noticeId);
+                }
+            });
+        }
+
+        function handleFileAttachments() {
+            const files = Array.from(this.files);
+            attachmentsList.innerHTML = '';
+            
+            files.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'flex items-center justify-between p-2 bg-secondary-50 rounded border';
+                fileItem.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-file text-secondary-400"></i>
+                        <span class="text-sm text-secondary-700">${file.name}</span>
+                        <span class="text-xs text-secondary-500">(${(file.size / 1024).toFixed(1)} KB)</span>
+                    </div>
+                    <button type="button" class="text-error-600 hover:text-error-800" onclick="removeAttachment(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                attachmentsList.appendChild(fileItem);
+            });
+        }
+
+        function removeAttachment(index) {
+            const dt = new DataTransfer();
+            const files = Array.from(attachmentsInput.files);
+            
+            files.forEach((file, i) => {
+                if (i !== index) dt.items.add(file);
+            });
+            
+            attachmentsInput.files = dt.files;
+            handleFileAttachments.call(attachmentsInput);
+        }
+
+        function showPreview() {
+            const title = titleInput.value || 'Título del aviso';
+            const category = document.getElementById('noticeCategory').value;
+            const priority = document.getElementById('noticePriority').value;
+            const content = quill.root.innerHTML;
+            
+            const previewContent = document.getElementById('previewContent');
+            previewContent.innerHTML = `
+                <div class="max-w-2xl mx-auto">
+                    <div class="mb-4">
+                        <h1 class="text-2xl font-semibold text-secondary-800 mb-2">${title}</h1>
+                        <div class="flex items-center space-x-3 text-sm">
+                            <span class="bg-primary-100 text-primary-700 px-2 py-1 rounded">${getCategoryName(category)}</span>
+                            <span class="bg-${getPriorityColor(priority)}-100 text-${getPriorityColor(priority)}-700 px-2 py-1 rounded">${getPriorityName(priority)}</span>
+                            <span class="text-secondary-500">${new Date().toLocaleDateString('es-ES')}</span>
+                        </div>
+                    </div>
+                    <div class="prose max-w-none">
+                        ${content}
+                    </div>
+                </div>
+            `;
+            
+            previewModal.classList.remove('hidden');
+        }
+
+        function handleFormSubmission(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(noticeForm);
+            const noticeData = {
+                id: Date.now(),
+                title: formData.get('title'),
+                category: formData.get('category'),
+                priority: formData.get('priority'),
+                audience: formData.get('audience'),
+                publishDate: formData.get('publishDate'),
+                content: quill.root.innerHTML,
+                status: 'published',
+                views: 0,
+                createdAt: new Date().toISOString()
+            };
+            
+            // Add to notices array
+            notices.unshift(noticeData);
+            
+            // Update display
+            updateNoticesDisplay();
+            
+            // Reset form
+            noticeForm.reset();
+            quill.setContents([]);
+            attachmentsList.innerHTML = '';
+            
+            // Show success toast
+            showToast('Aviso publicado correctamente', 'success');
+        }
+
+        function updateNoticesDisplay() {
+            // This would update the notices list in the right panel
+            // Implementation would filter and display notices based on current filters
+        }
+
+        function updateBulkActions() {
+            const checkedBoxes = document.querySelectorAll('.notice-checkbox:checked');
+            const count = checkedBoxes.length;
+            
+            selectedCount.textContent = count;
+            bulkActionsBtn.disabled = count === 0;
+            
+            document.getElementById('bulkSelectedCount').textContent = count;
+        }
+
+        function editNotice(noticeId) {
+            const notice = notices.find(n => n.id == noticeId);
+            if (notice) {
+                // Populate form with notice data
+                titleInput.value = notice.title;
+                document.getElementById('noticeCategory').value = notice.category;
+                document.getElementById('noticePriority').value = notice.priority;
+                document.getElementById('noticeAudience').value = notice.audience;
+                if (notice.publishDate) {
+                    publishDateInput.value = notice.publishDate.slice(0, 16);
+                }
+                quill.root.innerHTML = notice.content;
+                
+                // Update editor title
+                document.getElementById('editorTitle').textContent = 'Editar Aviso';
+                
+                // Scroll to editor
+                document.getElementById('editorPanel').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function archiveNotice(noticeId) {
+            if (confirm('¿Estás seguro de que deseas archivar este aviso?')) {
+                const notice = notices.find(n => n.id == noticeId);
+                if (notice) {
+                    notice.status = 'archived';
+                    updateNoticesDisplay();
+                    showToast('Aviso archivado correctamente', 'success');
+                }
+            }
+        }
+
+        function deleteNotice(noticeId) {
+            if (confirm('¿Estás seguro de que deseas eliminar este aviso? Esta acción no se puede deshacer.')) {
+                notices = notices.filter(n => n.id != noticeId);
+                updateNoticesDisplay();
+                showToast('Aviso eliminado correctamente', 'success');
+            }
+        }
+
+        function filterNotices() {
+            const searchTerm = searchNotices.value.toLowerCase();
+            const noticeItems = document.querySelectorAll('.notice-item');
+            
+            noticeItems.forEach(item => {
+                const title = item.querySelector('h3').textContent.toLowerCase();
+                const visible = title.includes(searchTerm);
+                item.style.display = visible ? 'block' : 'none';
+            });
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                'general': 'General',
+                'academic': 'Académico',
+                'administrative': 'Administrativo',
+                'events': 'Eventos',
+                'urgent': 'Urgente'
+            };
+            return categories[category] || category;
+        }
+
+        function getPriorityName(priority) {
+            const priorities = {
+                'low': 'Baja',
+                'medium': 'Media',
+                'high': 'Alta'
+            };
+            return priorities[priority] || priority;
+        }
+
+        function getPriorityColor(priority) {
+            const colors = {
+                'low': 'secondary',
+                'medium': 'warning',
+                'high': 'error'
+            };
+            return colors[priority] || 'secondary';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type === 'success' ? 'border-success-200 bg-success-50' : 'border-error-200 bg-error-50'}`;
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle text-success-600' : 'exclamation-circle text-error-600'} mr-2"></i>
+                    <span class="text-sm ${type === 'success' ? 'text-success-800' : 'text-error-800'}">${message}</span>
+                </div>
+            `;
+            
+            document.getElementById('toastContainer').appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
